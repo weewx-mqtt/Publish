@@ -50,36 +50,42 @@ Used to monitor execution time of plugins that are run via the [on_connect](http
 Set it to logging level the information should be logged at.
 Valid values are `DEBUG`, `INFO`, `ERROR`.
 Default value is `None`, meaning that nothing is logged.
+
 #### monitor_on_disconnect
 
 Used to monitor execution time of plugins that are run via the [on_disconnect](https://weewx-mqtt.github.io/publish/plugin-development/#on_disconnect) callback.
 Set it to logging level the information should be logged at.
 Valid values are `DEBUG`, `INFO`, `ERROR`.
 Default value is `None`, meaning that nothing is logged.
+
 #### monitor_on_message
 
 Used to monitor execution time of plugins that are run via the [on_message](https://weewx-mqtt.github.io/publish/plugin-development/#on_message) callback.
 Set it to logging level the information should be logged at.
 Valid values are `DEBUG`, `INFO`, `ERROR`.
 Default value is `None`, meaning that nothing is logged.
+
 #### monitor_on_publish
 
 Used to monitor execution time of plugins that are run via the [on_publish](https://weewx-mqtt.github.io/publish/plugin-development/#on_publish) callback.
 Set it to logging level the information should be logged at.
 Valid values are `DEBUG`, `INFO`, `ERROR`.
 Default value is `None`, meaning that nothing is logged.
+
 #### monitor_on_weewx_data
 
 Used to monitor execution time of plugins that are run via the [on_weewx_data](https://weewx-mqtt.github.io/publish/plugin-development/#on_weewx_data) callback.
 Set it to logging level the information should be logged at.
 Valid values are `DEBUG`, `INFO`, `ERROR`.
 Default value is `None`, meaning that nothing is logged.
+
 #### monitor_record_update
 
 Used to monitor execution time of plugins that are run via the [update_record](https://weewx-mqtt.github.io/publish/plugin-development/#update_record) callback.
 Set it to logging level the information should be logged at.
 Valid values are `DEBUG`, `INFO`, `ERROR`.
 Default value is `None`, meaning that nothing is logged.
+
 #### monitor_queue
 
 Used to monitor the size of the data queue and the time it takes to process each queue element.
@@ -221,7 +227,7 @@ The default value is `true`.
 #### password
 
 The password for broker authentication.
-Set both `username` and `password`, or neither.
+Requires `username`.
 The default is unset.
 
 #### port
@@ -238,5 +244,4 @@ The default value is `MQTTv311`.
 #### username
 
 The username for broker authentication.
-Set both `username` and `password`, or neither.
-The default is unset; leave both unset when the broker allows anonymous access.
+The default is unset.

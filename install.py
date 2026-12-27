@@ -73,13 +73,12 @@ MQTTPUBLISH_CONFIG = """
     protocol = MQTTv311
 
     # The username for broker authentication.
-    # Set both username and password, or neither.
-    # Default is unset; leave both unset when the broker allows anonymous access.
+    # The default is unset.
     username =
 
     # The password for broker authentication.
-    # Set both username and password, or neither.
-    # Default is unset; leave both unset when the broker allows anonymous access.
+    # Requires username.
+    # The default is unset.
     password =
 
     # A list of plugins for MQTTPublish.

@@ -160,6 +160,13 @@ class TestValidate(ValidationHelpers):
         self.assertEqual(out, '')
         self.assertEqual(err, '')
 
+    def test_a_password_without_a_username_is_an_error(self):
+        return_code, out, _ = self._validate('[MQTTPublish]\n    password = secret\n')
+
+        self.assertEqual(return_code, 1)
+        self.assertIn("The [MQTTPublish] section must set 'username' when 'password' is set.", out)
+        self.assertNotIn('secret', out)
+
     def test_unknown_option(self):
         return_code, out, _ = self._validate('[MQTTPublish]\n    bogus = 1\n')
 

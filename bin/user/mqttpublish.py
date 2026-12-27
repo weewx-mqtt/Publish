@@ -91,8 +91,8 @@ CONFIG_SPEC_TEXT = """ \
     keepalive = 60
 
     # The password for broker authentication.
-    # Set both username and password, or neither.
-    # Default is unset; leave both unset when the broker allows anonymous access.
+    # Requires username.
+    # The default is unset.
     password =
 
     # The port to connect to.
@@ -105,8 +105,7 @@ CONFIG_SPEC_TEXT = """ \
     protocol = MQTTv311
 
     # The username for broker authentication.
-    # Set both username and password, or neither.
-    # Default is unset; leave both unset when the broker allows anonymous access.
+    # The default is unset.
     username =
 
     # A list of plugins for MQTTPublish.
@@ -904,6 +903,11 @@ class MQTTPublishConfiguration(ConfigValidator):  # pylint: disable=too-few-publ
 
     def __init__(self):
         self.config_spec = configobj.ConfigObj(CONFIG_SPEC_TEXT.splitlines())
+
+    @staticmethod
+    def validate_semantics(config, *, error_msgs):
+        """ Check invariants the key tree cannot express. """
+        mqttcommon.validate_credentials('[MQTTPublish]', config, error_msgs=error_msgs)
 
     def _validate_templated_subsection(self, parent, hierarchy, section, *,
                                        section_configspec, section_deprecated_options,
@@ -2033,6 +2037,7 @@ See https://weewx-mqtt.github.io/publish/configurator-mode/ for more information
                                section_deprecated_options=MQTTPublishConfiguration.deprecated_options,
                                error_msgs=error_msgs,
                                warn_msgs=warn_msgs)
+        configuration.validate_semantics(config, error_msgs=error_msgs)
 
         # A --top-level input is only the stanza, so the plugin sections are not available.
         # The hook is handed the stanza body; the full file the configurator loaded carries the

@@ -39,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - A configured `username` may be used without a `password`.
+- The username is now excluded from logging.
 - Shutdown:
   - Threads and processes are stopped with timeouts, and shutdown log messages are consistent.
   - A QoS > 0 publish that paho queues while disconnected is now tracked as in flight, so shutdown

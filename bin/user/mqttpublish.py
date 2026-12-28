@@ -946,7 +946,7 @@ class MQTTPublish(StdService):  # pylint: disable=too-many-instance-attributes
 
         self.plugins = self._configure_plugins(config_dict, service_dict)
 
-        exclude_keys = ['password']
+        exclude_keys = ['password', 'username']
         sanitized_service_dict = {k: service_dict[k] for k in set(service_dict.keys()) - set(exclude_keys)}
         self.logger.debug(None, f"Sanitized configuration (removed: {', '.join(exclude_keys)}): "
                                 f"{sanitized_service_dict}.")

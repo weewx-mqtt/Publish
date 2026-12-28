@@ -946,9 +946,9 @@ class MQTTPublish(StdService):  # pylint: disable=too-many-instance-attributes
 
         self.plugins = self._configure_plugins(config_dict, service_dict)
 
-        exclude_keys = ['password', 'username']
-        sanitized_service_dict = {k: service_dict[k] for k in set(service_dict.keys()) - set(exclude_keys)}
-        self.logger.debug(None, f"Sanitized configuration (removed: {', '.join(exclude_keys)}): "
+        self.exclude_keys = ['username', 'password']
+        sanitized_service_dict = {k: service_dict[k] for k in set(service_dict.keys()) - set(self.exclude_keys)}
+        self.logger.debug(None, f"Sanitized configuration (removed: {', '.join(self.exclude_keys)}): "
                                 f"{sanitized_service_dict}.")
 
         self.enable = to_bool(service_dict.get('enable', True))
@@ -1076,9 +1076,8 @@ class MQTTPublish(StdService):  # pylint: disable=too-many-instance-attributes
 
         mqtt_config['lwt'] = service_dict.get('availability_topic', {})
 
-        exclude_keys = ['password']
-        sanitized_mqtt_config = {k: mqtt_config[k] for k in set(mqtt_config.keys()) - set(exclude_keys)}
-        self.logger.debug(None, f"Sanitized MQTT configuration (removed: {', '.join(exclude_keys)}): "
+        sanitized_mqtt_config = {k: mqtt_config[k] for k in set(mqtt_config.keys()) - set(self.exclude_keys)}
+        self.logger.debug(None, f"Sanitized MQTT configuration (removed: {', '.join(self.exclude_keys)}): "
                                 f"{sanitized_mqtt_config}.")
 
         monitor_config = {

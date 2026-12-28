@@ -162,6 +162,18 @@ class TestInit(unittest.TestCase):
 
         return SUT, engine, mock_logger.return_value, mock_process
 
+    def test_credentials_are_excluded_from_sanitized_configuration(self):
+        SUT, _, _, _ = self._build_service({
+            'MQTTPublish': {
+                'username': 'mqtt-user',
+                'password': 'mqtt-secret',
+                'topics': {},
+            }
+        })
+
+        self.assertIn('username', SUT.exclude_keys)
+        self.assertIn('password', SUT.exclude_keys)
+
     def test_deprecated_binding_option(self):
         _SUT, _, mock_logger, _ = self._build_service({
             'MQTTPublish': {
